@@ -62,7 +62,7 @@ npm install
         slideshowSpeed: 10000,
 
         // 과거 사진 완료 또는 부재 시 전환될 로컬 폴더 (@IMG_DIR@는 backimages.choice.sh가 치환)
-        imagePaths: ['/media/pi/SSD-256-USB/PHOTOS/@IMG_DIR@'],
+        imagePaths: ['/home/pi/PHOTO/PHOTOS/@IMG_DIR@'],
         recursiveSubDirectories: true,
 
         // 오늘 날짜 기준 전/후 며칠까지의 사진을 포함할지 설정 (기본값: 0 = 오늘 월/일만)

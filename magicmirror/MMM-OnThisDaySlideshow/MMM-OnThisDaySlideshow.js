@@ -17,7 +17,7 @@ Module.register('MMM-OnThisDaySlideshow', {
     },
 
     // Local folder path(s) for general gallery fallback (when on-this-day photos finish or none found)
-    imagePaths: ['/media/pi/SSD-256-USB/PHOTOS/@IMG_DIR@'],
+    imagePaths: ['/home/pi/PHOTO/PHOTOS/@IMG_DIR@'],
     excludePaths: ['@eaDir'],
     recursiveSubDirectories: true,
     validImageFileExtensions: 'bmp,jpg,jpeg,gif,png',

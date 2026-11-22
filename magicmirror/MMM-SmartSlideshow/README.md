@@ -45,7 +45,7 @@
         },
 
         // 2. 로컬 폴더 사진 경로 (전환 후 재생될 앨범 폴더)
-        imagePaths: ['/media/pi/SSD-256-USB/PHOTOS/@IMG_DIR@'],
+        imagePaths: ['/home/pi/PHOTO/PHOTOS/@IMG_DIR@'],
         recursiveSubDirectories: true,
 
         // 3. 과거의 오늘 검색 범위 (기본값: 0 = 오늘 당일 월/일만, 7 = 1주일 전/후 포함)

@@ -101,7 +101,7 @@ CRON_LOG_DIR=/home/pi/cron_log
    - crontab, profile, 매직미러 설정 등 변경 사항을 `new-horizons-conf` 원격 Git 저장소에 커밋/푸시합니다.
 2. **Photo DB 덤프 백업**:
    - `00 21 * * * cd /home/pi/scripts && flock -n /tmp/db-backup.lock ./db_backup.sh >> $CRON_LOG_DIR/db_backup.log 2>&1`
-   - `photo` 데이터베이스를 덤프하여 USB 외장 SSD(`/media/pi/SSD-256-USB/DB_BACKUP`)에 백업합니다.
+   - `photo` 데이터베이스를 덤프하여 `/home/pi/DB-BACKUP`에 백업합니다.
 3. **구형 백업 정리 (Retention)**:
    - `00 21 * * * flock -n /tmp/cleanup-backup.lock /home/pi/cleanup_backup.sh >> $CRON_LOG_DIR/cleanup_backup.log 2>&1`
    - 저장소 용량 관리를 위해 DB별 최신 7개 백업만 남기고 오래된 덤프 파일을 자동 삭제합니다.

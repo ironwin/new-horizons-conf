@@ -32,7 +32,7 @@ MEM_PCT=$(LC_ALL=C free | awk '/^Mem:/ {printf "%d", $3/$2 * 100}')
 
 # 스토리지 사용량 (로케일 무관 처리)
 ROOT_USAGE=$(LC_ALL=C df -h / | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')
-SSD_MOUNT_POINT="/media/pi/SSD-256-USB"
+SSD_MOUNT_POINT="/"  # boot SSD (sda2); external SSD-256-USB no longer used
 if mountpoint -q "$SSD_MOUNT_POINT"; then
     read -r SSD_USED SSD_TOTAL SSD_PCT < <(LC_ALL=C df -h "$SSD_MOUNT_POINT" | awk 'NR==2 {print $3, $2, $5}')
     SSD_USAGE="$SSD_USED / $SSD_TOTAL ($SSD_PCT)"

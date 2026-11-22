@@ -75,7 +75,7 @@ MagicMirror² 환경에 구축된 사진 슬라이드쇼 모듈들의 상세 기
      - 결과는 **촬영 시각 오름차순**(오래된 해부터)으로 재생되며, 실제 파일이 있는 사진만 사용합니다.
   2. **"N년 전 오늘" 배지** (`showYearsAgoBadge: true`).
   3. **폴더 모드 자동 전환**:
-     - 과거의 오늘 사진을 모두 재생했거나 0장이면 `imagePaths`(`/media/pi/SSD-256-USB/PHOTOS/@IMG_DIR@`, 하위 폴더 포함, `@eaDir` 제외) 사진으로 전환합니다.
+     - 과거의 오늘 사진을 모두 재생했거나 0장이면 `imagePaths`(`/home/pi/PHOTO/PHOTOS/@IMG_DIR@`, 하위 폴더 포함, `@eaDir` 제외) 사진으로 전환합니다.
      - 폴더 목록은 `randomizeImageOrder: true`일 때 섞이고, 한 바퀴를 다 돌면 다시 섞어서 반복합니다.
      - 폴더 사진도 `filepath`로 DB를 조회해, 등록된 사진이면 촬영 일시·위치·카메라 정보를 함께 표시합니다.
   4. **`fallbackMode`** (`random` | `recent` | `none`): `imagePaths`가 **비어 있을 때만** 쓰입니다. 운영 설정처럼 `imagePaths`가 있으면 무시되고 바로 폴더 모드로 갑니다. (`nearby` 모드는 코드에 없음)

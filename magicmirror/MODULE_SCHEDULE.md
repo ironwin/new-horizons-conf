@@ -52,7 +52,7 @@ flowchart TD
 ```
 
 ### `backimages.choice.sh` 동작 (OnThisDay 사전 처리)
-1. `/media/pi/SSD-256-USB/PHOTOS/` 바로 아래 디렉토리 목록을 수집합니다 (이름에 `jwst`가 포함된 폴더 제외).
+1. `/home/pi/PHOTO/PHOTOS/` 바로 아래 디렉토리 목록을 수집합니다 (이름에 `jwst`가 포함된 폴더 제외).
 2. 폴더 생성 시각(`stat %W`, 없으면 수정 시각) 오름차순으로 정렬합니다.
 2-1. **최근 추가 폴더 우선 재생**: 가장 최근에 생성된 폴더가 **10일 이내**(`RECENT_DAYS`, 기본 10)이면 `config.js.backimages`(`MMM-MySlideshow`)의 `@IMG_DIR@`를 그 폴더로 치환하여 적용하고 종료합니다.
    - 하위 폴더 포함(`recursiveSubDirectories: true`), 무작위 순서로 **폴더 내 모든 사진을 한 번씩 다 보여준 뒤** 반복합니다 (`showAllImagesBeforeRestart: true`).
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2) 과거의 오늘 슬라이드쇼 (`config.js.onthisdayslideshow`)
 * **실행 시점**: 월~금 20:00 ~ 셧다운, 금요일 13:00 ~ 20:00
-* **사전 처리**: `backimages.choice.sh`가 `/media/pi/SSD-256-USB/PHOTOS` 아래 앨범 폴더 중 하나를 선택하여 `@IMG_DIR@`를 치환합니다. ([1장](#backimageschoicesh-동작-onthisday-사전-처리) 참고)
+* **사전 처리**: `backimages.choice.sh`가 `/home/pi/PHOTO/PHOTOS` 아래 앨범 폴더 중 하나를 선택하여 `@IMG_DIR@`를 치환합니다. ([1장](#backimageschoicesh-동작-onthisday-사전-처리) 참고)
 * **구성 모듈**:
   1. **`MMM-OnThisDaySlideshow`** (`fullscreen_below`):
      - **과거의 오늘 조회** (`dateRangeDays: 0`): MariaDB `photo.photos`에서 `MONTH(taken_at)`·`DAY(taken_at)`가 오늘과 같은 사진을 **촬영 시각 오름차순**(오래된 해부터)으로 재생하며 **"N년 전 오늘"** 배지를 표시합니다. 실제 파일이 존재하는 사진만 사용합니다.
