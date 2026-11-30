@@ -121,3 +121,10 @@ CRON_LOG_DIR=/home/pi/new-horizons/log/cron
 #####################################################################
 */5 * * * * . /home/pi/.profile; flock -n /tmp/temp-monitor.lock /home/pi/new-horizons/opt/monitoring/check_temperature.py >> $CRON_LOG_DIR/temperature_monitor.log 2>&1
 
+30 18 * * 1-5 . /home/pi/.profile; flock -n /tmp/dart-cron.lock /home/pi/new-horizons/go-dev.v5.claude/services/dart.go.kr/svt/dart.cron.sh >> $CRON_LOG_DIR/dart_cron.log 2>&1
+
+#####################################################################
+# Spike Repeat Analysis (Weekly Fri 19:20) - 반복 급등 종목 분석 → FE '반복 급등 종목' 데이터 갱신
+#   (평일 20:10 종료 전 완료, DART 공시는 캐시 재사용 · 새 급등 구간만 조회)
+#####################################################################
+20 19 * * 5 . /home/pi/.profile; flock -n /tmp/spike-analysis.lock /home/pi/new-horizons/opt/spike-analysis/run.sh >> $CRON_LOG_DIR/spike_analysis.log 2>&1
