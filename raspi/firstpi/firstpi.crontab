@@ -124,7 +124,8 @@ CRON_LOG_DIR=/home/pi/new-horizons/log/cron
 30 18 * * 1-5 . /home/pi/.profile; flock -n /tmp/dart-cron.lock /home/pi/new-horizons/go-dev.v5.claude/services/dart.go.kr/svt/dart.cron.sh >> $CRON_LOG_DIR/dart_cron.log 2>&1
 
 #####################################################################
-# Spike Repeat Analysis (Weekly Fri 19:20) - 반복 급등 종목 분석 → FE '반복 급등 종목' 데이터 갱신
-#   (평일 20:10 종료 전 완료, DART 공시는 캐시 재사용 · 새 급등 구간만 조회)
+# Spike Repeat Analysis - 2026-12-15 부터 cron 대신 new-horizons-api 가 실행
+#   daily_v2 수집 완료 감지(5분 주기) → 유사기업·급등 후 복귀·반복 급등 재집계 → DB finance_snapshot 에 일별 저장
+#   아래 주간 실행은 비활성 (수동 실행: opt/spike-analysis/run.sh, 결과는 API 가 다음 집계 때 저장)
 #####################################################################
-20 19 * * 5 . /home/pi/.profile; flock -n /tmp/spike-analysis.lock /home/pi/new-horizons/opt/spike-analysis/run.sh >> $CRON_LOG_DIR/spike_analysis.log 2>&1
+#20 19 * * 5 . /home/pi/.profile; flock -n /tmp/spike-analysis.lock /home/pi/new-horizons/opt/spike-analysis/run.sh >> $CRON_LOG_DIR/spike_analysis.log 2>&1
